@@ -12,6 +12,7 @@ from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 from pathlib import Path
 
+from rl import web
 from rl.evaluate import win_rate
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,6 +43,7 @@ def main() -> None:
         shutil.copy2(new, folder / "best_model.npz")
         (folder / "info.json").write_text(json.dumps(info, indent=2))
     shutil.copy2(new, ROOT / "models" / "ludo_best.npz")
+    web.export()
     print("Published. Restart the lab or the backend to use it.")
 
 

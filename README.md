@@ -8,7 +8,15 @@ This AI was given the rules of Ludo and never told which moves are good. It bega
 
 *Highlights of one real game. Red is the Search AI, the strongest player here. Green, yellow and blue are the other bots.*
 
-**Do you think you can beat it?** On Windows, download the project and double-click `run.bat`. The trained AI is included. [Full steps](#play-it-on-your-computer)
+**Do you think you can beat it?** There are two ways to play, and the trained AI is included in both.
+
+| | In your browser | Python version |
+| --- | --- | --- |
+| **How to start** | **[Open the game](https://raj-neelam.github.io/Ludo-Ai/)**, or download the project and double-click `index.html` | Download the project and double-click `run.bat` ([full steps](#run-the-python-version)) |
+| **You need** | A browser | Windows, macOS or Linux with Python 3.10 or newer |
+| **Best for** | Playing right away, on a computer or phone | Big experiments, training and changing the code |
+
+[![The browser version, showing the AI's win chance for each move](docs/images/browser.png)](https://raj-neelam.github.io/Ludo-Ai/)
 
 ## How it learns
 
@@ -88,7 +96,17 @@ After training, we watched which moves it prefers. The habits it found by itself
 
 The numbers behind these are in [STRATEGY.md](STRATEGY.md).
 
-## Play it on your computer
+## Play in your browser
+
+Open [raj-neelam.github.io/Ludo-Ai](https://raj-neelam.github.io/Ludo-Ai/). To play without the internet, download the project, extract it and double-click `index.html`. There is nothing to install.
+
+- **Play or watch:** choose who sits in each seat. You can swap a player at any time, even in the middle of a game.
+- **See what the AI thinks:** tick "Show the AI's win chance for each move". On your own turn it becomes advice from the Search AI.
+- **Compare the players:** let the bots play up to 5,000 games against each other and watch the win rates settle.
+
+The page is plain HTML, CSS and JavaScript. The network and the look-ahead search run on your own device, and a test checks that they make the same decisions as the Python code.
+
+## Run the Python version
 
 ### Windows
 
@@ -111,7 +129,7 @@ pip install -r requirements.txt
 python -m lab
 ```
 
-## Experiment with it
+## Experiment in the lab
 
 ![The Ludo AI Lab setup window, where you choose who sits in each seat](docs/images/lab-setup.png)
 
@@ -135,14 +153,15 @@ Dice make short runs misleading. Use a few thousand games before trusting a smal
 
 | Path | What it holds |
 | --- | --- |
-| `run.bat` | Sets everything up and opens the lab |
+| `index.html`, `assets/` | The browser version: page, styles, fonts, game code and the trained AI |
+| `run.bat` | Sets up the Python version and opens the lab |
 | `training/best_model/` | **The trained AI that the lab uses** (0.26 MB) |
-| `models/`, `backend/best_model/` | Copies of the same model, for your own code and for the web app |
+| `models/`, `backend/best_model/` | Copies of the same model, for your own code and for the server version |
 | `lab/` | The setup window, games on the board, experiments and charts |
 | `ludo_env/` | The rules, the board and the hand-written bots, as a Gymnasium environment |
 | `rl/` | Self-play training, the network and the look-ahead search |
 | `scripts/`, `tests/` | Command-line tools and tests |
-| `backend/`, `frontend/` | The web version |
+| `backend/`, `frontend/` | An optional web version that runs the AI on a server |
 | `docs/` | Design notes and images |
 
 The Python packages are not included. `run.bat` installs them into a `.venv` folder inside the project.
@@ -157,7 +176,7 @@ Activate the environment first: `.venv\Scripts\activate` on Windows, `source .ve
 ```bash
 pip install -r requirements-train.txt
 python -m rl.td --minutes 100                               # trains by self-play
-python -m rl.publish training/checkpoints/td/best.npz       # the lab uses it if it beats the current one
+python -m rl.publish training/checkpoints/td/best.npz       # the lab and the browser use it if it beats the current one
 ```
 
 Other tools:
@@ -189,7 +208,9 @@ obs, reward, terminated, truncated, info = env.step(info["action_mask"].argmax()
 </details>
 
 <details>
-<summary><b>Run the web version</b></summary>
+<summary><b>Run the server version</b></summary>
+
+Most people do not need this: `index.html` plays the same AI without a server.
 
 Set `LOCAL = True` at the top of `backend/main.py`, then:
 

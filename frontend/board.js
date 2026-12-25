@@ -28,7 +28,7 @@ export class Board {
     this.resize();
     let last = performance.now();
     const frame = (now) => {
-      this.tick(Math.min((now - last) / 1000, 0.05) * this.speed);
+      this.tick(Math.min(Math.max(now - last, 0) / 1000, 0.05) * this.speed); // the first frame can start before `last`
       last = now;
       requestAnimationFrame(frame);
     };
