@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+venv/
+.venv/
+
+# Training output is large and reproducible: keep the folders, not the files.
+training/data/*
+training/checkpoints/*
+training/logs/*
+!training/**/.gitkeep
+
+# Experiment results from the lab
+lab_results/
+
+# Left over from earlier versions. Nothing uses these files.
+models/ppo_v1.*
+training/best_model/best_model.zip
+ludo_env/render/human.py

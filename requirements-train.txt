@@ -1,0 +1,5 @@
+-r requirements.txt
+torch>=2.8
+stable-baselines3>=2.9
+sb3-contrib>=2.9
+tensorboard>=2.17

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ludo-env"
+version = "0.1.0"
+description = "Ludo King style Ludo as a Gymnasium environment"
+requires-python = ">=3.10"
+dependencies = ["numpy>=2.0", "gymnasium>=1.0", "pygame-ce>=2.5.2", "numba>=0.61"]
+
+[tool.setuptools]
+packages = ["ludo_env", "ludo_env.render", "lab", "rl"]
+
+[tool.setuptools.package-data]
+ludo_env = ["assets/fonts/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

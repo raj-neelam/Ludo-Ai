@@ -1,0 +1,7 @@
+{
+  "run": "best",
+  "score": 1.4915,
+  "win_rate_4_players": 0.408375,
+  "win_rate_2_players": 0.67475,
+  "eval_games": 8000
+}
